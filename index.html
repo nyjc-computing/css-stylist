@@ -761,8 +761,10 @@ const detailEl = $('#err-detail'), posEl = $('#pos'), hintEl = $('#hint');
 const shareBtn = $('#share-btn'), limitNote = $('#limit-note'), linkNote = $('#link-note');
 const MAX_CSS_CHARS  = 12000;     /* longest stylesheet that fits a share link — and the editor's size limit */
 const MAX_LINK_CHARS = 16384;     /* 16 KB */
-/* served from the campus-classroom app host at /apps/embed/<assignment>/<question> */
-const EMBEDDED = location.pathname.startsWith('/apps/embed/');
+/* served from the campus-classroom app host at /apps/embed/<assignment>/<question>;
+   behind the gateway the namespace stacks on the app host's own /apps prefix,
+   so the live page is at /apps/apps/embed/... — match anywhere in the path */
+const EMBEDDED = location.pathname.includes('/apps/embed/');
 /* one draft per page; per question when embedded, so two assignments
    never bleed into each other */
 const draftStoreKey = EMBEDDED
