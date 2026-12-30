@@ -2359,29 +2359,13 @@ window.cssStylist = {
 
 /* ============================================================
    CAMPUS CLASSROOM EMBED — the app host injects an export runtime
-   that snapshots this DOM as the student's submission.  Our listener
-   is registered first (it sits in the app script; the runtime loads
-   after it), so we answer first with the thing a submission should
-   contain — the CSS the student wrote — and the answer sheet stops
-   listening on the first reply.  The runtime's own UI-shaped reply
-   arrives later and is ignored.
+   that snapshots this DOM as the student's submission.  This app
+   answers nothing itself: a custom reply here would shadow the
+   runtime (the answer sheet resolves on the first campus-exported),
+   and a snapshot of the stylesheet text renders as text on the
+   review page instead of the styled page (classroom#203 — all 12
+   Part 3 wrappers healed 2026-12-30).
    ============================================================ */
-if (EMBEDDED){
-  window.addEventListener('message', e => {
-    const d = e.data || {};
-    if (d.action !== 'campus-export' || !d.nonce) return;
-    const cfg = window.CAMPUS_EMBED || {};
-    const reply = {
-      action: 'campus-exported',
-      qid: cfg.qid,
-      html: '<!DOCTYPE html>\n<html>\n<head>\n'
-        + '<meta name="campus-export-nonce" content="' + escH(String(d.nonce)) + '">\n'
-        + '<title>CSS Stylist submission</title>\n'
-        + '</head>\n<body>\n<pre>' + escH(ta.value) + '</pre>\n</body>\n</html>\n'
-    };
-    e.source.postMessage(reply, cfg.parentOrigin || '*');
-  });
-}
 
 /* ============================================================
    BOOT
